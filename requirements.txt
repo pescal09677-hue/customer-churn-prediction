@@ -1,0 +1,12 @@
+streamlit
+pandas
+joblib
+shap
+matplotlib
+plotly
+streamlit_lottie
+fpdf
+requests
+psycopg2-binary
+numpy
+xgboost
