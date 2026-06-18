@@ -46,19 +46,17 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+
 # =========================================================
-# POSTGRESQL CONNECTION
+# POSTGRESQL CONNECTION (Render Cloud Database)
 # =========================================================
 @st.cache_resource
 def init_db_connection():
     try:
-        conn = psycopg2.connect(
-            host="localhost",
-            database="enterprise_churn_dss",
-            user="postgres",
-            password="0967754009",
-            port="5432"
-        )
+        # استخدام الرابط السحابي التابع لـ Render مباشرة
+        db_url = "postgresql://db_user:TcVjGOGP5WHbF4BaTS2Ax9GU4avC8dcC@dpg-d8pn6qp194ac739g6be0-a.ohio-postgres.render.com/customer_churn_db_3glr"
+        
+        conn = psycopg2.connect(db_url)
         return conn
     except Exception as e:
         st.error(f"Database Connection Error: {e}")
